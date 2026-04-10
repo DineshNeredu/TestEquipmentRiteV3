@@ -1,0 +1,286 @@
+{
+  "title": "create rental agreement",
+  "description": "",
+  "variables": {
+    "AgreementAdp": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "getEQPRite_AgreementHeaders",
+        "keyAttributes": "agreement_id"
+      }
+    },
+    "approveData": {
+      "type": "object[]"
+    },
+    "getEQPRiteAgreementHeadFiltersListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEQPRite_AgreementHeadFilters",
+        "keyAttributes": "agreement_number",
+        "itemsPath": "items",
+        "responseType": "getEQPRiteAgreementHeadFiltersResponse",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "agreement_number"
+          ]
+        }
+      }
+    },
+    "getEQPRiteAgreementHeadFiltersListSDP2": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEQPRite_AgreementHeadFilters",
+        "keyAttributes": "customer_number",
+        "itemsPath": "items",
+        "responseType": "getEQPRiteAgreementHeadFiltersResponse2",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "customer_number"
+          ]
+        }
+      }
+    },
+    "getEQPRiteAgreementHeadFiltersListSDP3": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEQPRite_AgreementHeadFilters",
+        "keyAttributes": "agreement_type",
+        "itemsPath": "items",
+        "responseType": "getEQPRiteAgreementHeadFiltersResponse3",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "agreement_type"
+          ]
+        }
+      }
+    },
+    "getEQPRiteAgreementHeadFiltersListSDP4": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEQPRite_AgreementHeadFilters",
+        "keyAttributes": "status_code",
+        "itemsPath": "items",
+        "responseType": "getEQPRiteAgreementHeadFiltersResponse4",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "status_code"
+          ]
+        }
+      }
+    },
+    "searchObj": {
+      "type": {
+        "agreementNumber": "string",
+        "agreementType": "string",
+        "customer": "string",
+        "status": "string"
+      }
+    }
+
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.getEQPRite_AgreementHeaders": {
+      "endpoint": "getEQPRite_AgreementHeaders",
+      "service": "TimeRite_Ords_Service",
+      "path": "response-_-items[0]"
+    },
+    "@decorators.getEQPRiteAgreementHeadFiltersResponse": {
+      "endpoint": "getEQPRite_AgreementHeadFilters",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEQPRiteAgreementHeadFiltersResponse2": {
+      "endpoint": "getEQPRite_AgreementHeadFilters",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEQPRiteAgreementHeadFiltersResponse3": {
+      "endpoint": "getEQPRite_AgreementHeadFilters",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEQPRiteAgreementHeadFiltersResponse4": {
+      "endpoint": "getEQPRite_AgreementHeadFilters",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getFscmRestApiResources11_13_18_05CollaborationCustomersLOVCustidChildSitesLOV": {
+      "endpoint": "getFscmRestApiResources11_13_18_05CollaborationCustomersLOVCustidChildSitesLOV",
+      "service": "fusion_cloud",
+      "path": "response-_-items[0]"
+    },
+    "getEQPRite_AgreementHeaders": {
+      "account_name": "any",
+      "account_number": "any",
+      "agreement_description": "string",
+      "agreement_id": "number",
+      "agreement_name": "string",
+      "agreement_number": "string",
+      "agreement_type": "string",
+      "agreement_type_code": "string",
+      "bill_to_address": "any",
+      "created_by": "any",
+      "created_date": "string",
+      "currency_code": "string",
+      "customer_account_id": "any",
+      "customer_account_site_id": "any",
+      "customer_id": "any",
+      "customer_name": "any",
+      "customer_number": "any",
+      "customer_site_id": "any",
+      "end_date": "string",
+      "owner_entity_code": "any",
+      "payment_terms_code": "string",
+      "start_date": "string",
+      "status_code": "string",
+      "updated_by": "any",
+      "updated_date": "any",
+      "warehouse_code": "any"
+    },
+    "getEQPRiteAgreementHeadFiltersResponse": {
+      "items": [
+        {
+          "agreement_number": "string"
+        }
+      ]
+    },
+    "getEQPRiteAgreementHeadFiltersResponse2": {
+      "items": [
+        {
+          "customer_number": "any"
+        }
+      ]
+    },
+    "getEQPRiteAgreementHeadFiltersResponse3": {
+      "items": [
+        {
+          "agreement_type": "string"
+        }
+      ]
+    },
+    "getEQPRiteAgreementHeadFiltersResponse4": {
+      "items": [
+        {
+          "status_code": "string"
+        }
+      ]
+    },
+    "getFscmRestApiResources11_13_18_05CollaborationCustomersLOVCustidChildSitesLOV": {
+      "CustomerSiteId": "number",
+      "CustomerSiteLocation": "string",
+      "CustomerSiteNumber": "string"
+    }
+  },
+  "eventListeners": {
+    "buttonAction": {
+      "chains": [
+        {
+          "chain": "createAgrementButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction2": {
+      "chains": [
+        {
+          "chain": "SearchButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction3": {
+      "chains": [
+        {
+          "chain": "resetButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction4": {
+      "chains": [
+        {
+          "chain": "ApproveButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "hyperlinkClick": {
+      "chains": [
+        {
+          "chain": "HyperlinkClickChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "tableSelected": {
+      "chains": [
+        {
+          "chain": "TableSelectedChangeChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "previousValue": "{{$event.detail.previousValue}}",
+            "value": "{{$event.detail.value}}",
+            "updatedFrom": "{{$event.detail.updatedFrom}}",
+            "keys": "{{ $event.detail.value.row.values ? Array.from($event.detail.value.row.values()) : [] }}",
+            "selected": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "vbEnter": {
+      "chains": [
+        {
+          "chain": "PageVbEnterChain",
+          "parameters": {
+            "event": "{{$event}}"
+          }
+        }
+      ]
+    }
+
+  },
+  "imports": {
+    "components": {
+      "oj-button": {
+        "path": "ojs/ojbutton"
+      },
+      "oj-form-layout": {
+        "path": "ojs/ojformlayout"
+      },
+      "oj-popup": {
+        "path": "ojs/ojpopup"
+      },
+      "oj-select-single": {
+        "path": "ojs/ojselectsingle"
+      },
+      "oj-sp-welcome-page": {
+        "path": "oj-sp/welcome-page/loader"
+      },
+      "oj-table": {
+        "path": "ojs/ojtable"
+      },
+      "oj-toolbar": {
+        "path": "ojs/ojtoolbar"
+      }
+
+   }
+  }
+}

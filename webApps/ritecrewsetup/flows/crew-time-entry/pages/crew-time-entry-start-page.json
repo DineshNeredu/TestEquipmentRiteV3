@@ -1,0 +1,2061 @@
+{
+  "title": "Equipment TimeEntry",
+  "description": "",
+  "variables": {
+    "backgroundColor": {
+      "type": "string",
+      "defaultValue": "dark-ocean"
+    },
+    "cartNumber": {
+      "type": "any"
+    },
+    "cartNumberBoolean": {
+      "type": "boolean",
+      "defaultValue": false
+    },
+    "datesArray": {
+      "type": "object[]"
+    },
+    "getEQPCartNumberListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEQP_Cart_Number",
+        "keyAttributes": "cart_number",
+        "itemsPath": "items",
+        "responseType": "getEQPCartNumberResponse",
+        "uriParameters": {
+          "page_name": "crew-time-entry"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "cart_number"
+          ]
+        }
+      }
+    },
+    "getEQPRiteMasterNonLaborDetailsListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEQPRite_MasterNonLaborDetails",
+        "keyAttributes": "non_labor_resource",
+        "itemsPath": "items",
+        "responseType": "getEQPRiteMasterNonLaborDetailsResponse",
+        "uriParameters": {
+          "p_equipment_id": "{{ $page.variables.selectedRowdata.equipment_id }}"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "non_labor_resource"
+          ]
+        }
+      }
+    },
+    "getGetEquipmentClassesListSDP2": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetEquipmentClasses",
+        "keyAttributes": "eqp_class_details",
+        "itemsPath": "items",
+        "responseType": "getGetEquipmentClassesResponse2",
+        "uriParameters": {
+          "page_name": "{{ $application.currentPage.id }}"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "eqp_class_details"
+          ]
+        }
+      }
+    },
+    "illustrationBackground": {
+      "type": "string",
+      "defaultValue": "https://static.oracle.com/cdn/fnd/gallery/2307.0.2/images/illust-welcome-banner-bg-01.png"
+    },
+    "illustrationForeground": {
+      "type": "string",
+      "defaultValue": "https://static.oracle.com/cdn/fnd/gallery/2307.0.2/images/illust-welcome-banner-fg-01.png"
+    },
+    "imageStretch": {
+      "type": "string",
+      "defaultValue": "none"
+    },
+    "mobileImage": {
+      "type": "string",
+      "defaultValue": "on"
+    },
+    "addBtnEnable": {
+      "type": "boolean",
+      "defaultValue": true
+    },
+    "AddRowData": {
+      "type": "timeSheetTblType"
+    },
+    "AddTimeSheetADP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "timeSheetTblType",
+        "keyAttributes": "crewsetup_line_id"
+      }
+    },
+    "columnOptions": {
+      "type": "object[]"
+    },
+    "Columns": {
+      "type": "object[]"
+    },
+    "ContractLovSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetCustomerDetails",
+        "keyAttributes": "contract_number",
+        "itemsPath": "items",
+        "responseType": "ContractLovType",
+        "uriParameters": {
+          "CREW_NAME": "{{ $variables.searchobj.timecrew }}",
+          "CONTRACT_NUMBER": "{{ \"\" }}",
+          "CUSTOMER_NAME": "{{ \"\" }}",
+          "PROJECT_NUMBER": "{{ \"\" }}",
+          "Search_Date": "{{ \"\" }}"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "contract_number"
+          ]
+        }
+      }
+    },
+    "crewHoursTypeCost": {
+      "type": [
+        {
+          "cost_rate": "string",
+          "rate_schedule_name": "string",
+          "rate_types": "string"
+        }
+      ]
+    },
+    "CrewNameLOVSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetCustomerDetails",
+        "itemsPath": "items",
+        "responseType": "CrewNameLOVType",
+        "uriParameters": {
+          "CONTRACT_NUMBER": "{{ \"\" }}",
+          "CREW_NAME": "{{ \"\" }}",
+          "CUSTOMER_NAME": "{{ \"\" }}",
+          "PROJECT_NUMBER": "{{ \"\" }}",
+          "Search_Date": "{{ \"\" }}"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "crew_name"
+          ]
+        },
+        "keyAttributes": "crewsetup_id"
+      }
+    },
+    "defaultsColumns": {
+      "type": "object[]",
+      "defaultValue": [
+        {
+          "headerText": "Actions",
+          "field": "",
+          "template": "act",
+          "sortable": "disabled"
+        },
+        {
+          "headerText": "Request Number",
+          "field": "eqp_request_number",
+          "className": "oj-helper-text-align-end"
+        },
+        {
+          "headerText": "Equipment Name",
+          "field": "equipment_name",
+          "template": "equipment_name"
+        },
+        {
+          "headerText": "Status",
+          "field": "status"
+        },
+        {
+          "headerText": "Hours Type",
+          "field": "hours_type"
+        },
+        {
+          "headerText": "Project Name",
+          "field": "project_name",
+          "template": "project_name",
+          "classname": "oj-read-only"
+        },
+        {
+          "headerText": "Task Name",
+          "field": "task_name",
+          "template": "task_name"
+        },
+        {
+          "headerText": "Start Date",
+          "field": "effective_start_date",
+          "template": "date"
+        },
+        {
+          "headerText": "End Date",
+          "field": "effective_end_date",
+          "template": "date"
+        },
+        {
+          "headerText": "Rate",
+          "field": "cost_rate",
+          "className": "oj-helper-text-align-end"
+        },
+        {
+          "headerText": "Unit of Measure",
+          "field": "unit_of_measure"
+        },
+        {
+          "headerText": "Currency Code",
+          "field": "currency"
+        },
+        {
+          "headerText": "Expenditure Type Name",
+          "field": "expenditure_type",
+          "classname": "oj-read-only"
+        },
+        {
+          "headerText": "Mon Qty",
+          "field": "mon_quantity",
+          "template": "qty",
+          "className": "oj-helper-text-align-end"
+
+        },
+        {
+          "headerText": "Tue Qty",
+          "field": "tue_quantity",
+          "className": "oj-helper-text-align-end"
+        },
+        {
+          "headerText": "Wed Qty",
+          "field": "wed_quantity",
+          "className": "oj-helper-text-align-end"
+        },
+        {
+          "headerText": "Thu Qty",
+          "field": "thu_quantity",
+          "className": "oj-helper-text-align-end"
+        },
+        {
+          "headerText": "Fri Qty",
+          "field": "fri_quantity",
+          "className": "oj-helper-text-align-end"
+        },
+        {
+          "headerText": "Sat Qty",
+          "field": "sat_quantity",
+          "className": "oj-helper-text-align-end"
+        }        ,
+        {
+          "headerText": "Sun Qty",
+          "field": "sun_quantity",
+          "className": "oj-helper-text-align-end"
+        }
+      ]
+    },
+    "Dialoguelabel": {
+      "type": "string"
+    },
+    "distinctProjectNames": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetDistinctProjects",
+        "responseType": "getGetDistinctProjects",
+        "itemsPath": "items",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "project_name"
+          ]
+        },
+        "keyAttributes": "projec_number"
+      }
+    },
+    "editRow": {
+      "type": {
+        "rowKey": "number"
+      }
+    },
+    "EditType": {
+      "type": "string"
+    },
+    "EqpFilteredData": {
+      "type": "object[]"
+    },
+    "FilteredData": {
+      "type": "object[]"
+    },
+    "GetCustomersSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "CRMRestAPI/GetCustomers",
+        "responseType": "GetCustomersObj",
+        "itemsPath": "items",
+        "keyAttributes": "OrganizationName"
+      },
+      "required": false,
+      "input": "none"
+    },
+    "getEqpAcceptancePrjListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEqpAcceptancePrj",
+        "itemsPath": "items",
+        "responseType": "getEqpAcceptancePrjResponse",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "project_name"
+          ]
+        },
+        "keyAttributes": "project_number"
+      }
+    },
+    "getEqpRequestNumberLovListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "keyAttributes": "request_number",
+        "itemsPath": "items",
+        "responseType": "getEqpRequestNumberLovResponse",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "request_number"
+          ]
+        },
+        "fetchChain": "getEqpRequestNumberLovFetch"
+      }
+    },
+    "GetEquCustomerLOV": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEqpCustomerTimeEntry",
+        "responseType": "getEqpCustomerTimeEntry",
+        "itemsPath": "items",
+        "keyAttributes": "customer"
+      }
+    },
+    "getEquipmentNamesTimeEntry": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetEquipmentNames",
+        "responseType": "getGetEquipmentNames",
+        "keyAttributes": "equipment_name",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "equipment_name"
+          ]
+        },
+        "itemsPath": "items",
+        "headers": {
+          "p_equipment_resource_class": "{{ $variables.searchobj.eqClass }}"
+        }
+      }
+    },
+    "getEquipmentType": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "businessObjects/getall_EquipmentType",
+        "responseType": "getall_EquipmentType",
+        "itemsPath": "items",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "equipmentType"
+          ]
+        },
+        "keyAttributes": "equipmentType"
+      }
+    },
+    "getGetEquipmentClassesListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetEquipmentClasses",
+        "keyAttributes": "equipment_resource_class",
+        "itemsPath": "items",
+        "responseType": "getGetEquipmentClassesResponse",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "equipment_resource_class"
+          ]
+        }
+      }
+    },
+    "getGetEquipmentClassLOVListSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetEquipmentClassLOV",
+        "keyAttributes": "equipment_class",
+        "itemsPath": "items",
+        "responseType": "getGetEquipmentClassLOVResponse",
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "equipment_class"
+          ]
+        }
+      }
+    },
+    "hours_type_SDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getEqpRateTypeTimeEntry",
+        "responseType": "getEqpRateTypeTimeEntry",
+        "itemsPath": "items",
+        "keyAttributes": "rate_types",
+        "uriParameters": {
+          "equipment_name": "{{ $variables.projectBasedRowData.equipment_name ? $variables.projectBasedRowData.equipment_name : \"\" }}",
+          "equipment_resource_class": "{{ $variables.projectBasedRowData.equipment_resource_class ? $variables.projectBasedRowData.equipment_resource_class : \"\" }}"
+        }
+      }
+    },
+    "isAdd": {
+      "type": "boolean",
+      "defaultValue": false
+    },
+    "IsApprove": {
+      "type": "boolean",
+      "defaultValue": false
+    },
+    "isPayRollLock": {
+      "type": "boolean",
+      "defaultValue": false
+    },
+    "maxweekid": {
+      "type": "number"
+    },
+    "menuValue": {
+      "type": "string[]",
+      "defaultValue": "[[ $variables.Columns.map(op=>op.field) ]]",
+      "onValueChanged": {
+        "chains": [
+          {
+            "parameters": {
+              "event": "{{ $event }}"
+            },
+            "chainId": "updateTblColumnsAction"
+          }
+        ]
+      }
+    },
+    "MyDay": {
+      "type": "string",
+      "defaultValue": "[[ $variables.WeekObj.mon ? \"mon_total_hours\" :$variables.WeekObj.tue ? \"tue_total_hours\" :$variables.WeekObj.wed ? \"wed_total_hours\" :$variables.WeekObj.thu ? \"thu_total_hours\" :$variables.WeekObj.fri ? \"fri_total_hours\" :$variables.WeekObj.sat ? \"sat_total_hours\" :$variables.WeekObj.sun ? \"sun_total_hours\" :\"total_hours\" ]]"
+    },
+    "PayrolLock": {
+      "type": "PayrollLockUnlock"
+    },
+    "projectBasedRowData": {
+      "type": "getEquipAssignmentDataLatest",
+      "defaultValue": {
+        "fri_quantity": "0",
+        "mon_quantity": "0",
+        "sat_quantity": "0",
+        "sun_quantity": "0",
+        "thu_quantity": "0",
+        "tue_quantity": "0",
+        "wed_quantity": "0",
+        "fri_downtime": "0",
+        "fri_maintainence": "0",
+        "fri_mobilization": "0",
+        "fri_total_cost": "0",
+        "fri_transportation": "0",
+        "fri_usage": "0",
+        "mon_downtime": "0",
+        "mon_maintainence": "0",
+        "mon_mobilization": "0",
+        "mon_transportation": "0",
+        "mon_usage": "0",
+        "sat_downtime": "0",
+        "sat_mobilization": "0",
+        "sat_maintainence": "0",
+        "sat_transportation": "0",
+        "sat_usage": "0",
+        "sun_downtime": "0",
+        "sun_maintainence": "0",
+        "sun_mobilization": "0",
+        "sun_total_cost": "0",
+        "sun_transportation": "0",
+        "sun_usage": "0",
+        "thu_downtime": "0",
+        "thu_maintainence": "0",
+        "thu_mobilization": "0",
+        "thu_total_cost": "0",
+        "thu_transportation": "0",
+        "thu_usage": "0",
+        "tue_downtime": "0",
+        "tue_maintainence": "0",
+        "tue_mobilization": "0",
+        "tue_total_cost": "0",
+        "tue_transportation": "0",
+        "tue_usage": "0",
+        "wed_downtime": "0",
+        "wed_maintainence": "0",
+        "wed_mobilization": "0",
+        "wed_total_cost": "0",
+        "wed_transportation": "0",
+        "wed_usage": "0",
+        "hours_type": "Usage"
+      }
+    },
+    "projectBasedTimesheetADP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "getEquipAssignmentData",
+        "keyAttributes": "equipment_request_id"
+      }
+    },
+    "projectsADP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "projectRow"
+      }
+    },
+    "ProjectsLOVSDP": {
+      "type": "vb/ServiceDataProvider",
+      "defaultValue": {
+        "endpoint": "TimeRite_Ords_Service/getGetCustomerDetails",
+        "keyAttributes": "project_number",
+        "itemsPath": "items",
+        "responseType": "ProjectsLOVType",
+        "uriParameters": {
+          "CUSTOMER_NAME": "{{ $variables.searchobj.customer }}",
+          "CREW_NAME": "{{ $variables.searchobj.timecrew }}",
+          "CONTRACT_NUMBER": "{{ \"\" }}",
+          "PROJECT_NUMBER": "{{ \"\" }}",
+          "Search_Date": "{{ \"\" }}"
+        },
+        "transformsContext": {
+          "vb-textFilterAttributes": [
+            "project_number"
+          ]
+        }
+      }
+    },
+    "requestNumberBoolean": {
+      "type": "boolean",
+      "defaultValue": false
+    },
+    "searchobj": {
+      "type": {
+        "contract": "string",
+        "crewdate": "string",
+        "crewSetup_id": "number",
+        "customer": "string",
+        "customerval": "string",
+        "date": "string",
+        "dateRange1": "string",
+        "dateRange": "string",
+        "eqClass": "string",
+        "equipmentName": "string",
+        "equipmentType": "string",
+        "project": "string",
+        "request_type": "string",
+        "requestnumber": "string",
+        "specific": "string",
+        "timecrew": "string"
+      },
+      "defaultValue": {
+        "specific": "WEEK",
+        "project": " ",
+        "timecrew": " ",
+        "equipmentName": " ",
+        "dateRange": "[[ $functions.getCurrentWeekRange() ]]",
+        "crewSetup_id": 0,
+        "equipmentType": " ",
+        "request_type": "Project",
+        "customerval": " ",
+        "dateRange1": "[[ $functions.getCurrentWeekRange() ]]"
+      }
+    },
+    "SearchRowdata": {
+      "type": "searchTimeEntryTblType"
+    },
+    "SearchTimeSheetADP": {
+      "defaultValue": {
+        "itemType": "searchTimeEntryTblType",
+        "keyAttributes": "time_entry_id"
+      },
+      "type": "vb/ArrayDataProvider2"
+    },
+    "selectAllBoolean": {
+      "type": "boolean"
+    },
+    "selectedFlag": {
+      "type": "string"
+    },
+    "selectedKey": {
+      "type": "any"
+    },
+    "selectedRow": {
+      "type": "any"
+    },
+    "selectedRowdata": {
+      "type": "object"
+    },
+    "SpecifArray": {
+      "type": "object[]",
+      "defaultValue": [
+        {
+          "value": "DAY"
+        },
+        {
+          "value": "WEEK"
+        }
+      ]
+    },
+    "specificADP": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "data": "{{ $variables.SpecifArray }}",
+        "keyAttributes": "value"
+      }
+    },
+    "SuccessVar": {
+      "type": "number",
+      "defaultValue": 0
+    },
+    "tableAdp": {
+      "type": "vb/ArrayDataProvider2",
+      "defaultValue": {
+        "itemType": "getEquipAssignmentData",
+        "keyAttributes": "crewsetup_eqp_header_id"
+      }
+    },
+    "time_week_id": {
+      "type": "number",
+      "persisted": "session"
+    },
+    "updateTimeSheet": {
+      "type": "updateObj",
+      "defaultValue": {
+        "last_updated_date": "[[ $functions.getsysdate() ]]",
+        "last_updated_by": "[[ $application.user.email ]]"
+      }
+    },
+    "WeekObj": {
+      "type": {
+        "sun": "boolean",
+        "mon": "boolean",
+        "tue": "boolean",
+        "wed": "boolean",
+        "thu": "boolean",
+        "fri": "boolean",
+        "sat": "boolean"
+      },
+      "defaultValue": {
+        "mon": false,
+        "sun": false,
+        "tue": false,
+        "wed": false,
+        "thu": false,
+        "fri": false,
+        "sat": false
+      }
+    }
+
+  },
+  "metadata": {},
+  "types": {
+    "@decorators.ContractLovType": {
+      "endpoint": "getGetCustomerDetails",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.CrewNameLOVType": {
+      "endpoint": "getGetCustomerDetails",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getall_EquipmentType": {
+      "endpoint": "getall_EquipmentType",
+      "service": "businessObjects",
+      "path": "response"
+    },
+    "@decorators.GetCustomersObj": {
+      "endpoint": "GetCustomers",
+      "service": "CRMRestAPI",
+      "path": "response"
+    },
+    "@decorators.getEqpAcceptancePrjResponse": {
+      "endpoint": "getEqpAcceptancePrj",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEQPCartNumberResponse": {
+      "endpoint": "getEQP_Cart_Number",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEqpCustomerTimeEntry": {
+      "endpoint": "getEqpCustomerTimeEntry",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEqpRateTypeTimeEntry": {
+      "endpoint": "getEqpRateTypeTimeEntry",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEqpRequestNumberLovResponse": {
+      "endpoint": "getEqpRequestNumberLov",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEQPRiteMasterNonLaborDetailsResponse": {
+      "endpoint": "getEQPRite_MasterNonLaborDetails",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getEqpTimeEntrySearch": {
+      "endpoint": "getEqpTimeEntrySearch",
+      "service": "TimeRite_Ords_Service",
+      "path": "response-_-items[0]"
+    },
+    "@decorators.getEquipAssignmentData": {
+      "endpoint": "getEquipAssignmentData",
+      "service": "TimeRite_Ords_Service",
+      "path": "response-_-items[0]"
+    },
+    "@decorators.getEquipAssignmentDataLatest": {
+      "endpoint": "getEquipAssignmentData",
+      "service": "TimeRite_Ords_Service",
+      "path": "response-_-items[0]"
+    },
+    "@decorators.getGetDistinctProjects": {
+      "endpoint": "getGetDistinctProjects",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getGetEquipmentClassesResponse": {
+      "endpoint": "getGetEquipmentClasses",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getGetEquipmentClassesResponse2": {
+      "endpoint": "getGetEquipmentClasses",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getGetEquipmentClassLOVResponse": {
+      "endpoint": "getGetEquipmentClassLOV",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.getGetEquipmentNames": {
+      "endpoint": "getGetEquipmentNames",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.PayrollLockUnlock": {
+      "endpoint": "PayrollLockUnlock",
+      "service": "TimeRite_Ords_Service",
+      "path": "request"
+    },
+    "@decorators.ProjectsLOVType": {
+      "endpoint": "getGetCustomerDetails",
+      "service": "TimeRite_Ords_Service",
+      "path": "response"
+    },
+    "@decorators.searchTimeEntryTblType": {
+      "endpoint": "getSearchTimeEntryTbl",
+      "service": "TimeRite_Ords_Service",
+      "path": "response-_-items[0]"
+    },
+    "@decorators.timeSheetTblType": {
+      "endpoint": "getGetTimeSheetTbl",
+      "service": "TimeRite_Ords_Service",
+      "path": "response-_-items[0]"
+    },
+    "@decorators.updateObj": {
+      "endpoint": "UpdatetimeSheetTime",
+      "service": "TimeRite_Ords_Service",
+      "path": "request"
+    },
+    "ContractLovType": {
+      "items": [
+        {
+          "contract_number": "string"
+        }
+      ]
+    },
+    "CrewNameLOVType": {
+      "items": [
+        {
+          "crew_name": "string",
+          "crewsetup_id": "number",
+          "customer_name": "string"
+        }
+      ]
+    },
+    "getall_EquipmentType": {
+      "items": [
+        {
+          "equipmentType": "string",
+          "id": "number"
+        }
+      ]
+    },
+    "GetCustomersObj": {
+      "items": [
+        {
+          "OrganizationName": "string",
+          "PartyId": "number",
+          "PartyNumber": "string"
+        }
+      ]
+    },
+    "getEqpAcceptancePrjResponse": {
+      "items": [
+        {
+          "project_id": "number",
+          "project_name": "string",
+          "project_number": "string"
+        }
+      ]
+    },
+    "getEQPCartNumberResponse": {
+      "items": [
+        {
+          "cart_number": "any"
+        }
+      ]
+    },
+    "getEqpCustomerTimeEntry": {
+      "items": [
+        {
+          "customer": "string"
+        }
+      ]
+    },
+    "getEqpRateTypeTimeEntry": {
+      "items": [
+        {
+          "rate_types": "string"
+        }
+      ]
+    },
+    "getEqpRequestNumberLovResponse": {
+      "items": [
+        {
+          "request_number": "string"
+        }
+      ]
+    },
+    "getEQPRiteMasterNonLaborDetailsResponse": {
+      "items": [
+        {
+          "expenditure_org_name": "string",
+          "expenditure_type_id": "string",
+          "expenditure_type_name": "string",
+          "non_labor_resource": "string",
+          "non_labor_resource_org": "string"
+
+        }
+      ]
+    },
+    "getEqpTimeEntrySearch": {
+      "accounted_source_application": "any",
+      "active_flag": "any",
+      "approved_flag": "any",
+      "approver_comments": "any",
+      "batch_id": "number",
+      "billable": "any",
+      "billtocustomernumber": "any",
+      "billtosite": "any",
+      "burden_cost_credit_account": "any",
+      "burden_cost_debit_account": "any",
+      "burdened_cost_credit_account": "any",
+      "burdened_cost_debit_account": "any",
+      "business_unit": "string",
+      "capitalizable": "any",
+      "contract_id": "any",
+      "contract_number": "any",
+      "cost_rate": "string",
+      "created_by": "any",
+      "creation_date": "any",
+      "crew_date": "any",
+      "crew_day": "any",
+      "crew_week": "string",
+      "crewsetup_eqp_header_id": "number",
+      "crewsetup_id": "any",
+      "currency": "string",
+      "customer": "any",
+      "customer_comments": "any",
+      "customer_id": "any",
+      "customer_line_desc": "any",
+      "customer_site": "any",
+      "customer_site_id": "any",
+      "customer_transactionsource": "any",
+      "document": "string",
+      "document_entry": "string",
+      "eqp_request_number": "any",
+      "equipment_id": "number",
+      "equipment_name": "string",
+      "equipment_number": "any",
+      "equipment_resource_class": "string",
+      "equipment_type": "string",
+      "expenditure_batch": "string",
+      "expenditure_comments": "any",
+      "expenditure_item_date": "any",
+      "expenditure_organization": "string",
+      "expenditure_type": "string",
+      "expenditure_type_class": "string",
+      "expenditure_type_id": "any",
+      "fri_quantity": "string",
+      "fri_total_quantity": "any",
+      "funding_source": "any",
+      "hours_type": "string",
+      "import_burdened_amounts": "any",
+      "import_raw_cost_amounts": "any",
+      "last_update_login": "any",
+      "last_updated_by": "any",
+      "last_updated_date": "any",
+      "line_quantity": "any",
+      "linenumber": "any",
+      "mon_quantity": "string",
+      "mon_total_quantity": "any",
+      "non_labor_resource": "string",
+      "non_labor_resource_organization": "string",
+      "organization_id": "string",
+      "original_transaction_reference": "any",
+      "originaltransactionreference": "string",
+      "paymentterms": "any",
+      "project_id": "number",
+      "project_name": "string",
+      "project_number": "string",
+      "rate": "string",
+      "raw_cost_credit_account": "any",
+      "raw_cost_debit_account": "any",
+      "rawcostinproviderledgercurrency": "any",
+      "rawcostintransactioncurrency": "string",
+      "request_type": "string",
+      "sat_quantity": "string",
+      "sat_total_quantity": "any",
+      "secondary_timekeeper_id": "any",
+      "status": "string",
+      "sun_quantity": "string",
+      "sun_total_quantity": "any",
+      "supervisor_id": "any",
+      "task_id": "number",
+      "task_name": "string",
+      "task_number": "any",
+      "thu_quantity": "string",
+      "thu_total_quantity": "any",
+      "time_entry_mode": "any",
+      "time_keeper_id": "any",
+      "timesheet_week_id": "number",
+      "total_hours": "any",
+      "total_quantity": "string",
+      "transaction_burdened_cost": "any",
+      "transaction_raw_cost": "any",
+      "transactioncurrency": "string",
+      "transactioncurrencycode": "string",
+      "transactionsource": "string",
+      "transactiontype": "any",
+      "trx_number": "any",
+      "tue_quantity": "string",
+      "tue_total_quantity": "any",
+      "unit_of_measure": "string",
+      "unit_selling_price": "any",
+      "usage_quantity": "any",
+      "usage_uom": "string",
+      "wed_quantity": "string",
+      "wed_total_quantity": "any",
+      "week_end_date": "string",
+      "week_start_date": "string",
+      "work_type": "any"
+    },
+    "getEquipAssignmentData": {
+      "approver_comments": "any",
+      "auto_costing": "string",
+      "bill_rate": "string",
+      "contract_id": "any",
+      "cost_rate": "string",
+      "costing": "any",
+      "created_by": "any",
+      "creation_date": "any",
+      "crew_day": "any",
+      "crew_week": "any",
+      "crewsetup_eqp_header_id": "number",
+      "crewsetup_id": "any",
+      "currency": "string",
+      "customer": "any",
+      "customer_id": "any",
+      "customer_site": "any",
+      "effective_end_date": "string",
+      "effective_start_date": "string",
+      "end_date": "any",
+      "eqp_request_number": "number",
+      "equipment_cart_number": "string",
+      "equipment_id": "number",
+      "equipment_name": "string",
+      "estimate_price": "string",
+      "equipment_number": "string",
+      "equipment_req_cart_id": "string",
+      "equipment_request_id": "number",
+      "equipment_resource_class": "string",
+      "equipment_type": "any",
+      "esitmate_price": "string",
+      "expenditure_organization": "string",
+      "expenditure_type": "string",
+      "expenditure_type_class": "any",
+      "expenditure_type_id": "any",
+      "expenditure_type_name": "any",
+      "fri_quantity": "string",
+      "fri_total_cost": "any",
+      "hours_type": "string",
+      "last_updated_by": "any",
+      "last_updated_date": "any",
+      "mark_up_percentage": "any",
+      "mon_quantity": "string",
+      "mon_total_cost": "any",
+      "non_labor_resource": "string",
+      "non_labor_resource_organization": "string",
+      "nonlabor_resource_rate_unit": "string",
+      "project_assigned": "any",
+      "project_id": "number",
+      "project_name": "string",
+      "project_number": "string",
+      "project_role": "any",
+      "rate": "any",
+      "rate_require": "any",
+      "rate_schedule_name": "string",
+      "request_type": "string",
+      "sat_quantity": "string",
+      "sat_total_cost": "any",
+      "start_date": "any",
+      "status": "string",
+      "sun_quantity": "string",
+      "sun_total_cost": "any",
+      "task_id": "number",
+      "task_name": "string",
+      "task_number": "string",
+      "thu_quantity": "string",
+      "thu_total_cost": "any",
+      "time_entry_mode": "any",
+      "total_hours": "any",
+      "tue_quantity": "string",
+      "tue_total_cost": "any",
+      "uid": "number",
+      "unit_of_measure": "string",
+      "wed_quantity": "string",
+      "wed_total_cost": "any",
+      "week_end_date": "any",
+      "week_start_date": "any",
+      "project_name_1": "string",
+      "selected": "boolean"
+
+    },
+    "getEquipAssignmentDataLatest": {
+      "addressline1": "any",
+      "addressline2": "any",
+      "approval_required": "any",
+      "approved_date": "any",
+      "approver_comments": "any",
+      "approver_name": "any",
+      "approver_number": "any",
+      "bill_rate": "string",
+      "city": "any",
+      "contract_id": "any",
+      "cost_rate": "string",
+      "costing": "any",
+      "country": "any",
+      "county": "any",
+      "created_by": "any",
+      "creation_date": "any",
+      "crew_day": "any",
+      "crew_week": "any",
+      "crewsetup_eqp_header_id": "number",
+      "crewsetup_id": "any",
+      "currency": "string",
+      "customer": "any",
+      "customer_id": "any",
+      "customer_site": "any",
+      "effective_end_date": "string",
+      "effective_start_date": "string",
+      "end_date": "any",
+      "eqp_request_number": "number",
+      "equipment_id": "number",
+      "equipment_name": "string",
+      "equipment_number": "string",
+      "equipment_request_id": "number",
+      "equipment_resource_class": "string",
+      "equipment_type": "any",
+      "expenditure_org_name": "string",
+      "expenditure_type": "string",
+      "expenditure_type_class": "any",
+      "expenditure_type_id": "any",
+      "expenditure_type_name": "any",
+      "fri_downtime": "any",
+      "fri_maintainence": "any",
+      "fri_mobilization": "any",
+      "fri_quantity": "string",
+      "fri_total_cost": "any",
+      "fri_transportation": "any",
+      "fri_usage": "any",
+      "hours_type": "string",
+      "iscopy": "boolean",
+      "last_updated_by": "any",
+      "last_updated_date": "any",
+      "latitude": "any",
+      "location": "string",
+      "longitude": "any",
+      "mark_up_percentage": "any",
+      "mon_downtime": "any",
+      "mon_maintainence": "any",
+      "mon_mobilization": "any",
+      "mon_quantity": "string",
+      "mon_total_cost": "any",
+      "mon_transportation": "any",
+      "mon_usage": "any",
+      "non_labor_resource": "string",
+      "non_labor_resource_org": "string",
+      "non_labor_resource_organization": "string",
+      "p_nonlabor_resource_rate_unit": "any",
+      "project_assigned": "any",
+      "project_id": "number",
+      "project_name": "string",
+      "project_number": "string",
+      "project_role": "any",
+      "rate": "any",
+      "rate_require": "any",
+      "rate_schedule_name": "string",
+      "request_type": "string",
+      "requestor_name": "string",
+      "requestor_number": "any",
+      "sat_downtime": "any",
+      "sat_maintainence": "any",
+      "sat_mobilization": "any",
+      "sat_quantity": "string",
+      "sat_total_cost": "any",
+      "sat_transportation": "any",
+      "sat_usage": "any",
+      "start_date": "any",
+      "status": "string",
+      "sun_downtime": "any",
+      "sun_maintainence": "any",
+      "sun_mobilization": "any",
+      "sun_quantity": "string",
+      "sun_total_cost": "any",
+      "sun_transportation": "any",
+      "sun_usage": "any",
+      "task_id": "number",
+      "task_name": "string",
+      "task_number": "string",
+      "thu_downtime": "any",
+      "thu_maintainence": "any",
+      "thu_mobilization": "any",
+      "thu_quantity": "string",
+      "thu_total_cost": "any",
+      "thu_transportation": "any",
+      "thu_usage": "any",
+      "time_entry_mode": "any",
+      "total_hours": "any",
+      "tue_downtime": "any",
+      "tue_maintainence": "any",
+      "tue_mobilization": "any",
+      "tue_quantity": "string",
+      "tue_total_cost": "any",
+      "tue_transportation": "any",
+      "tue_usage": "any",
+      "unit_of_measure": "string",
+      "utilization_percentage": "number",
+      "wed_downtime": "any",
+      "wed_maintainence": "any",
+      "wed_mobilization": "any",
+      "wed_quantity": "string",
+      "wed_total_cost": "any",
+      "wed_transportation": "any",
+      "wed_usage": "any",
+      "week_end_date": "any",
+      "week_start_date": "any",
+      "zipcode": "any"
+
+    },
+    "getGetDistinctProjects": {
+      "items": [
+        {
+          "projec_number": "string",
+          "project_id": "number",
+          "project_name": "string"
+        }
+      ]
+    },
+    "getGetEquipmentClassesResponse": {
+      "items": [
+        {
+          "equipment_resource_class": "string"
+        }
+      ]
+    },
+    "getGetEquipmentClassesResponse2": {
+      "items": [
+        {
+          "eqp_class_details": "string"
+        }
+      ]
+    },
+    "getGetEquipmentClassLOVResponse": {
+      "items": [
+        {
+          "equipment_class": "string"
+        }
+      ]
+    },
+    "getGetEquipmentNames": {
+      "items": [
+        {
+          "equipment_id": "number",
+          "equipment_name": "string"
+        }
+      ]
+    },
+    "PayrollLockUnlock": {
+      "crew_date": "string",
+      "crew_setup_id": "string",
+      "crew_week": "string",
+      "lock_status": "string"
+    },
+    "projectRow": "object",
+    "ProjectsLOVType": {
+      "items": [
+        {
+          "project_number": "string"
+        }
+      ]
+    },
+    "searchobject_type": {
+      "crewsetupId": "string",
+      "customerval": "string",
+      "dateRange": "string",
+      "eqpclass": "string",
+      "equipmentName": "string",
+      "equipmentType": "string",
+      "project": "string"
+    },
+    "searchTimeEntryTblType": {
+      "assignment_number": "string",
+      "bill_rate": "string",
+      "comments": "any",
+      "contract_number": "string",
+      "crew_name": "string",
+      "crew_week": "string",
+      "crewsetup_id": "number",
+      "crewsetup_line_id": "number",
+      "customer_name": "string",
+      "equipment_category": "string",
+      "equipment_rate": "string",
+      "ext_time_diff_flag": "string",
+      "fri_in_time": "string",
+      "fri_out_time": "string",
+      "fri_total_hours": "string",
+      "mon_in_time": "string",
+      "mon_out_time": "string",
+      "mon_total_hours": "string",
+      "ot_rate": "string",
+      "pay_rate": "string",
+      "person_id": "string",
+      "project_name": "string",
+      "project_number": "string",
+      "resource_name": "string",
+      "resource_role": "string",
+      "resource_type": "string",
+      "sat_in_time": "string",
+      "sat_out_time": "string",
+      "sat_total_hours": "string",
+      "secondary_timekeeper_id": "string",
+      "status": "string",
+      "sun_in_time": "string",
+      "sun_out_time": "string",
+      "sun_total_hours": "string",
+      "supervisor_id": "string",
+      "task_name": "string",
+      "thu_in_time": "string",
+      "thu_out_time": "string",
+      "thu_total_hours": "string",
+      "time_entry_id": "number",
+      "time_keeper_id": "string",
+      "timeentry_week_id": "number",
+      "timesheet_week_id": "number",
+      "total_hours": "number",
+      "tue_in_time": "string",
+      "tue_out_time": "string",
+      "tue_total_hours": "string",
+      "wed_in_time": "string",
+      "wed_out_time": "string",
+      "wed_total_hours": "string",
+      "crew_date": "any",
+      "hours_type": "string"
+    },
+    "specifiType": {
+      "value": "string"
+    },
+    "timeSheetTblType": {
+      "active_flag": "string",
+      "assignment_number": "string",
+      "bill_rate": "string",
+      "comments": "string",
+      "contract_id": "any",
+      "crew_week": "any",
+      "crewsetup_id": "number",
+      "crewsetup_line_id": "number",
+      "customer_id": "number",
+      "equipment_category": "any",
+      "equipment_rate": "any",
+      "fri_in_time": "string",
+      "fri_out_time": "string",
+      "fri_total_hours": "number",
+      "mon_in_time": "string",
+      "mon_out_time": "string",
+      "mon_total_hours": "number",
+      "ot_rate": "string",
+      "pay_rate": "string",
+      "po": "any",
+      "po_line": "any",
+      "primary_timekeeper_id": "number",
+      "project_id": "any",
+      "project_name": "any",
+      "project_number": "string",
+      "resource_location": "string",
+      "resource_name": "string",
+      "resource_number": "string",
+      "resource_role": "string",
+      "resource_type": "string",
+      "sat_in_time": "string",
+      "sat_out_time": "string",
+      "sat_total_hours": "number",
+      "secondary_timekeeper_id": "number",
+      "start_date": "string",
+      "sun_in_time": "string",
+      "sun_out_time": "string",
+      "sun_total_hours": "number",
+      "supervisor": "any",
+      "task_id": "number",
+      "task_name": "string",
+      "thu_in_time": "string",
+      "thu_out_time": "string",
+      "thu_total_hours": "number",
+      "total_hours": "number",
+      "tue_in_time": "string",
+      "tue_out_time": "string",
+      "tue_total_hours": "number",
+      "wed_in_time": "string",
+      "wed_out_time": "string",
+      "wed_total_hours": "number",
+      "week_end_date": "any",
+      "week_start_date": "any",
+      "totalhours": "number",
+      "isRowEdited": "boolean",
+      "crew_day": "any",
+      "day": "any"
+    },
+    "updateObj": {
+      "comments": "string",
+      "crewsetup_id": "number",
+      "crewsetup_line_id": "string",
+      "fri_in_time": "string",
+      "fri_out_time": "string",
+      "last_updated_by": "string",
+      "last_updated_date": "string",
+      "mon_in_time": "string",
+      "mon_out_time": "string",
+      "sat_in_time": "string",
+      "sat_out_time": "string",
+      "sun_in_time": "string",
+      "sun_out_time": "string",
+      "thu_in_time": "string",
+      "thu_out_time": "string",
+      "timesheet_week_id": "number",
+      "tue_in_time": "string",
+      "tue_out_time": "string",
+      "wed_in_time": "string",
+      "wed_out_time": "string"
+    }
+
+  },
+  "eventListeners": {
+    "buttonAction": {
+      "chains": [
+        {
+          "chain": "TR_resetBtnAction"
+        }
+      ]
+    },
+    "buttonAction10": {
+      "chains": [
+        {
+          "chain": "submitButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction11": {
+      "chains": [
+        {
+          "chainId": "TR_SearchBtnAction"
+        }
+      ]
+    },
+    "buttonAction12": {
+      "chains": [
+        {
+          "chainId": "TR_RejectBtnAction"
+        }
+      ]
+    },
+    "buttonAction13": {
+      "chains": [
+        {
+          "chain": "CloseTimeDlgAction"
+        }
+      ]
+    },
+    "buttonAction14": {
+      "chains": [
+        {
+          "chainId": "addBtnAction"
+        }
+      ]
+    },
+    "buttonAction15": {
+      "chains": [
+        {
+          "chainId": "ExportBtnAction"
+        }
+      ]
+    },
+    "buttonAction16": {
+      "chains": [
+        {
+          "chain": "CopyBtnAddAction"
+        }
+      ]
+    },
+    "buttonAction17": {
+      "chains": [
+        {
+          "chain": "copyTimeActionChain"
+        }
+      ]
+    },
+    "buttonAction18": {
+      "chains": [
+        {
+          "chain": "closeCopyTimeActionChain"
+        }
+      ]
+    },
+    "buttonAction19": {
+      "chains": [
+        {
+          "chain": "actionsButtonActionchain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}",
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "buttonAction2": {
+      "chains": [
+        {
+          "chainId": "TR_AddBtnAction"
+        }
+      ]
+    },
+    "buttonAction20": {
+      "chains": [
+        {
+          "chain": "editButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction21": {
+      "chains": [
+        {
+          "chain": "copyButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction22": {
+      "chains": [
+        {
+          "chain": "revisionButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction23": {
+      "chains": [
+        {
+          "chain": "revisionDialogCloseActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction24": {
+      "chains": [
+        {
+          "chain": "updateTimesheetButtonActionChainNew",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction25": {
+      "chains": [
+        {
+          "chain": "attachmentButtonActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction26": {
+      "chains": [
+        {
+          "chain": "viewfilebuttonactionchain",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonAction3": {
+      "chains": [
+        {
+          "chain": "PayrollLockBtnAction"
+        }
+      ]
+    },
+    "buttonAction4": {
+      "chains": [
+        {
+          "chainId": "TR_searchUpdateAction"
+        }
+      ]
+    },
+    "buttonAction5": {
+      "chains": [
+        {
+          "chain": "PayrolUnlockBtnAction"
+        }
+      ]
+    },
+    "buttonAction6": {
+      "chains": [
+        {
+          "chain": "updateAllBtnAction"
+        }
+      ]
+    },
+    "buttonAction7": {
+      "chains": [
+        {
+          "chain": "TR_SubmitBtnAction"
+        }
+      ]
+    },
+    "buttonAction8": {
+      "chains": [
+        {
+          "chainId": "updateAllUpdateAction"
+        }
+      ]
+    },
+    "buttonAction9": {
+      "chains": [
+{
+          "chain": "SearchButtonAction_New",
+          "parameters": {
+            "event": "{{$event}}",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "buttonClick": {
+      "chains": [
+        {
+          "chainId": "TR_ApproveBtnAction"
+        }
+      ]
+    },
+    "checkboxSetValue": {
+      "chains": [
+        {
+          "chainId": "selectAllAction",
+          "parameters": {
+            "current": "{{ $current }}",
+            "value": "{{ $event.detail.value }}",
+            "latestVal": "[[ $event.detail.value[0] ]]"
+          }
+        }
+      ]
+    },
+    "checkboxSetValue2": {
+      "chains": [
+        {
+          "chain": "CheckboxSetValueChangeChain3",
+          "parameters": {
+            "value": "{{ $event.detail.value }}",
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "combobox1Value": {
+      "chains": [
+        {
+          "chain": "ComboValueChangeChain",
+          "parameters": {
+            "value": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "dateRangeValueItem": {
+      "chains": [
+        {
+          "chain": "addWeekSelectionChangeActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "previousValue": "{{$event.detail.previousValue}}",
+            "value": "{{$event.detail.value}}",
+            "updatedFrom": "{{$event.detail.updatedFrom}}",
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}",
+            "valueItem": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "dateRangeValueItem2": {
+      "chains": [
+        {
+          "chain": "selectedWeekChangeActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "previousValue": "{{$event.detail.previousValue}}",
+            "value": "{{$event.detail.value}}",
+            "updatedFrom": "{{$event.detail.updatedFrom}}",
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}",
+            "valueItem": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "filePickerSelect": {
+      "chains": [
+        {
+          "chain": "FilePickerSelectChain",
+          "parameters": {
+            "files": "[[ Array.prototype.slice.call($event.detail.files) ]]",
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "filePickerSelect2": {
+      "chains": [
+        {
+          "chain": "FilePickerSelectChain1",
+          "parameters": {
+            "event": "{{$event}}",
+            "files": "[[ Array.prototype.slice.call($event.detail.files) ]]",
+            "originalEvent": "{{$event.detail.originalEvent}}"
+          }
+        }
+      ]
+    },
+    "hourTypeIdValueItem": {
+      "chains": [
+        {
+          "chain": "HourTypevalueChangeAction",
+          "parameters": {
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}"
+          }
+        }
+      ]
+    },
+    "iconClick": {
+      "chains": [
+        {
+          "chain": "SearchEditClickAction",
+          "parameters": {
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "iconClick2": {
+      "chains": [
+        {
+          "chain": "AddEditClickAction",
+          "parameters": {
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "iconClick3": {
+      "chains": [
+        {
+          "chain": "EditiconClickAction",
+          "parameters": {
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "iconClick4": {
+      "chains": [
+        {
+          "chain": "CopyBtnClickAction",
+          "parameters": {
+            "key": "{{ $current.key }}",
+            "index": "{{ $current.index }}",
+            "current": "{{ $current }}"
+          }
+        }
+      ]
+    },
+    "inputDateValue": {
+      "chains": [
+        {
+          "chain": "TR_DateValueChangeChain",
+          "parameters": {
+            "value": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "selectValueItem": {
+      "chains": [
+        {
+          "chain": "TR_CrewNamevalueChangeAction",
+          "parameters": {
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}"
+          }
+        }
+      ]
+    },
+    "selectValueItem2": {
+      "chains": [
+        {
+          "chain": "SelectValueItemChangeChain1",
+          "parameters": {
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}"
+          }
+        }
+      ]
+    },
+    "selectValueItem3": {
+      "chains": [
+        {
+          "chain": "SelectValueItemChangeChain2",
+          "parameters": {
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}"
+          }
+        }
+      ]
+    },
+    "selectValueItem4": {
+      "chains": [
+        {
+          "chain": "SelectValueItemChangeChain3",
+          "parameters": {
+            "event": "{{$event}}",
+            "previousValue": "{{$event.detail.previousValue}}",
+            "value": "{{$event.detail.value}}",
+            "updatedFrom": "{{$event.detail.updatedFrom}}",
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}",
+            "valueItem": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "selectValueItem5": {
+      "chains": [
+        {
+          "chain": "NonLaborResourceSelectValueItemChangeChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "previousValue": "{{$event.detail.previousValue}}",
+            "value": "{{$event.detail.value}}",
+            "updatedFrom": "{{$event.detail.updatedFrom}}",
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}",
+            "valueItem": "{{ $event.detail.value }}"
+          }
+        }
+      ]
+    },
+    "spanClick": {
+      "chains": [
+        {
+          "chainId": "SelectAllColumns"
+        }
+      ]
+    },
+    "specificationValueItem": {
+      "chains": [
+        {
+          "chain": "SelectValueItemChangeChain",
+          "parameters": {
+            "key": "{{$event.detail.value.key}}",
+            "data": "{{$event.detail.value.data}}",
+            "metadata": "{{$event.detail.value.metadata}}"
+          }
+        }
+      ]
+    },
+    "tableFirstSelectedRow": {
+      "chains": [
+        {
+          "chain": "TR_TableFirstSelectedRowChangeChain",
+          "parameters": {
+            "rowKey": "{{$event.detail.value.key}}",
+            "rowData": "{{$event.detail.value.data}}"
+          }
+        }
+      ]
+    },
+    "tableFirstSelectedRow2": {
+      "chains": [
+        {
+          "chain": "TableFirstSelectedRowChangeChain",
+          "parameters": {
+            "rowKey": "{{$event.detail.value.key}}",
+            "rowData": "{{$event.detail.value.data}}"
+          }
+        }
+      ]
+    },
+    "tableFirstSelectedRow3": {
+      "chains": [
+        {
+          "chainId": "tableSelectedTimeEntry",
+          "parameters": {
+            "keys": "{{ $event.detail.value.row.values ? Array.from($event.detail.value.row.values()) : [] }}",
+            "selected": "[[ $event.detail.value]]"
+          }
+        }
+      ]
+    },
+    "tableSelected": {
+      "chains": [
+        {
+          "chainId": "TR_MultRowColumnsAction",
+          "parameters": {
+            "keys": "{{ $event.detail.value.row.values ? Array.from($event.detail.value.row.values()) : [] }}",
+            "selected": "[[ $event.detail.value ]]"
+          }
+        }
+      ]
+    },
+    "tableSelected2": {
+      "chains": [
+        {
+          "chain": "TableFirstSelectedRowChangeChain"
+        }
+      ]
+    },
+    "tableSelection": {
+      "chains": [
+        {
+          "chain": "timeEntryTableSelectedActionChain",
+          "parameters": {
+            "event": "{{$event}}",
+            "previousValue": "{{$event.detail.previousValue}}",
+            "value": "{{$event.detail.value}}",
+            "updatedFrom": "{{$event.detail.updatedFrom}}",
+            "keys": "{{ $event.detail.value.row.values ? Array.from($event.detail.value.row.values()) : [] }}",
+            "selected": "{{ $event.detail.value }}"
+
+          }
+
+        }
+      ],
+      "@dt": {
+        "showInDiagram": "on"
+      }
+    },
+    "tableSelected4": {
+      "chains": [
+        {
+          "chainId": "tableSelectedTimeEntry",
+          "parameters": {
+            "keys": "{{ $event.detail.value.row.values ? Array.from($event.detail.value.row.values()) : [] }}",
+            "selected": "[[ $event.detail.value]]"
+          }
+        }
+      ]
+    },
+    "toggleDrawer": {
+      "chains": [
+        {
+          "chain": "application:toggleDrawerHandler"
+        }
+      ]
+    },
+    "vbEnter": {
+      "chains": [
+        {
+          "chain": "PageVbEnterChain",
+          "parameters": {
+            "event": "{{$event}}"
+          }
+        }
+      ]
+    }
+
+  },
+  "imports": {
+    "components": {
+      "oj-accordion": {
+        "path": "ojs/ojaccordion"
+      },
+      "oj-button": {
+        "path": "ojs/ojbutton"
+      },
+      "oj-checkboxset": {
+        "path": "ojs/ojcheckboxset"
+      },
+      "oj-collapsible": {
+        "path": "ojs/ojcollapsible"
+      },
+      "oj-combobox-one": {
+        "path": "ojs/ojselectcombobox"
+      },
+      "oj-dialog": {
+        "path": "ojs/ojdialog"
+      },
+      "oj-file-picker": {
+        "path": "ojs/ojfilepicker"
+      },
+      "oj-form-layout": {
+        "path": "ojs/ojformlayout"
+      },
+      "oj-input-date": {
+        "path": "ojs/ojdatetimepicker"
+      },
+      "oj-input-number": {
+        "path": "ojs/ojinputnumber"
+      },
+      "oj-input-search": {
+        "path": "ojs/ojinputsearch"
+      },
+      "oj-input-text": {
+        "path": "ojs/ojinputtext"
+      },
+      "oj-label": {
+        "path": "ojs/ojlabel"
+      },
+      "oj-menu": {
+        "path": "ojs/ojmenu"
+      },
+      "oj-menu-button": {
+        "path": "ojs/ojbutton"
+      },
+      "oj-menu-select-many": {
+        "path": "ojs/ojmenuselectmany"
+      },
+      "oj-option": {
+        "path": "ojs/ojoption"
+      },
+      "oj-popup": {
+        "path": "ojs/ojpopup"
+      },
+      "oj-progress-bar": {
+        "path": "ojs/ojprogress-bar"
+      },
+      "oj-sample-export-data": {
+        "path": "oj-sample/export-data/loader"
+      },
+      "oj-select-single": {
+        "path": "ojs/ojselectsingle"
+      },
+      "oj-selector": {
+        "path": "ojs/ojselector"
+      },
+      "oj-sp-welcome-page": {
+        "path": "oj-sp/welcome-page/loader"
+      },
+      "oj-table": {
+        "path": "ojs/ojtable"
+      },
+      "oj-text-area": {
+        "path": "ojs/ojinputtext"
+      },
+      "oj-toolbar": {
+        "path": "ojs/ojtoolbar"
+      },
+      "oj-validation-group": {
+        "path": "ojs/ojvalidationgroup"
+      }
+
+    },
+    "modules": {
+      "ojValidationDateTime": {
+        "path": "ojs/ojvalidation-datetime"
+      }
+    }
+  },
+  "security": {
+    "access": {
+      "requiresAuthentication": false
+    }
+  }
+}
